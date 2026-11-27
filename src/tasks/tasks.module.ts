@@ -8,10 +8,14 @@ import {
   type TasksOptions,
 } from './tasks.constants.js';
 import { RequestLoggerMiddleware } from '../common/middleware/request-logger.middleware.js';
+import { DemoAuthGuard } from '../common/guards/demo-auth.guard.js';
+import { RolesGuard } from '../common/guards/roles.guard.js';
 
 @Module({
   controllers: [TasksController],
   providers: [
+    DemoAuthGuard,
+    RolesGuard,
     { provide: TasksService, useClass: TasksService },
     {
       provide: TASKS_OPTIONS,

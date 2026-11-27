@@ -44,6 +44,8 @@ export class TasksService {
 
   public remove(id: number): void {
     const task = this.findOne(id);
+    if (!task) throw new NotFoundException('Task not found');
+
     const index = this.tasks.findIndex((task) => task.id === id);
     this.tasks.splice(index, 1);
   }

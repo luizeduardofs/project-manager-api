@@ -8,13 +8,23 @@ import {
   Patch,
   Delete,
   Inject,
+  UseGuards,
+  HttpCode,
+  HttpStatus,
 } from '@nestjs/common';
 import { TasksService } from './tasks.service.js';
 import { CreateTasksDto } from './dto/create-tasks.dto.js';
 import { UpdateTasksDto } from './dto/update-tasks.dto.js';
 import { TASKS_LABEL, TASKS_SERVICE_ALIAS } from './tasks.constants.js';
+import { DemoAuthGuard } from '../common/guards/demo-auth.guard.js';
+import { RolesGuard } from '../common/guards/roles.guard.js';
+import { Roles } from '../common/decorators/roles.decorator.js';
+import { CurrentUser } from '../common/decorators/current-user.decorator.js';
+import type { DemoUser } from '../common/types/authenticated-request.js';
+import { log } from 'console';
 
 @Controller('tasks')
+@UseGuards(DemoAuthGuard, RolesGuard)
 export class TasksController {
   constructor(
     private readonly tasksService: TasksService,
@@ -35,7 +45,9 @@ export class TasksController {
   }
 
   @Post()
-  public create(@Body() dto: CreateTasksDto) {
+  @Roles('admin')
+  public create(@Body() dto: CreateTasksDto, @CurrentUser() user: DemoUser) {
+    console.log(`[Current user]:`, user);
     return this.tasksService.create(dto);
   }
 
@@ -53,6 +65,7 @@ export class TasksController {
   }
 
   @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
   public remove(@Param('id', ParseIntPipe) id: number) {
     return this.tasksService.remove(id);
   }
