@@ -12,15 +12,21 @@ import {
 import { TasksService } from './tasks.service.js';
 import { CreateTasksDto } from './dto/create-tasks.dto.js';
 import { UpdateTasksDto } from './dto/update-tasks.dto.js';
-import { TASKS_LABEL } from './tasks.constants.js';
+import { TASKS_LABEL, TASKS_SERVICE_ALIAS } from './tasks.constants.js';
 
 @Controller('tasks')
 export class TasksController {
   constructor(
     private readonly tasksService: TasksService,
     @Inject(TASKS_LABEL) private readonly tasksLable: string,
+    @Inject(TASKS_SERVICE_ALIAS)
+    private readonly tasksAlias: TasksService,
   ) {
-    console.log(tasksLable);
+    console.log(this.tasksLable);
+    console.log(
+      'Same service instance:',
+      this.tasksService === this.tasksAlias,
+    );
   }
 
   @Get()
