@@ -13,11 +13,11 @@ export class TimingInterceptors implements NestInterceptor {
 
     return next.handle().pipe(
       tap({
-        next: () => console.log('[interceptor]: successful reult'),
+        next: () => console.log('[interceptor]: successful result'),
         error: () => console.error('[interceptor]: downstream error'),
       }),
       finalize(() =>
-        console.log(`[interceptor]: finihed in ${Date.now() - started}ms`),
+        console.log(`[interceptor]: finished in ${Date.now() - started}ms`),
       ),
     );
   }
